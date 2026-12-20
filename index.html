@@ -40,8 +40,8 @@
 <h1>Buoys</h1>
 <p class="strap">Three rolling sensor spheres for playing a corpus sound map.</p>
 
-<p>Buoys is a digital musical instrument made from three hand-sized spheres. Where a sphere sits chooses which sounds it plays, and how it moves shapes them. Push one and it starts to sound. Let go and it rolls on, slows, wobbles and falls quiet in its own time.</p>
-<p>This page covers the concept, where the idea started and where it is heading. The full design, evaluation and references are in the <a href="Buoys_technical_report.pdf">technical report (PDF)</a>.</p>
+<p>Buoys is a digital musical instrument made from three hand-sized spheres. A sphere's position in 2D space determines which sounds it plays, and the character of its movement parametrises playback. Push one and it starts to sound. Let go and it rolls on, slows, wobbles and falls quiet in its own time.</p>
+<p>This page covers the development journey, from the initial idea to aims for the future. The full design, evaluation and references are detailed in the <a href="Buoys_technical_report.pdf">technical report (PDF)</a>.</p>
 
 <figure>
   <a href="images/buoys-overview.jpg"><img src="images/buoys-overview.jpg" width="2400" height="1350" alt="Overview of Buoys: an overhead tracking camera on a boom above three glowing spheres and a corpus map; an exploded buoy showing the translucent PETG shell, XIAO ESP32-S3, NeoPixel LED, IMU and LiPo battery; the live corpus view; and the four gestures: move chooses the sounds, roll makes them louder and denser, spin gives wider, shorter grains and reverses, tip swells, loudest when upright."></a>
@@ -49,24 +49,24 @@
 </figure>
 
 <h2>Performance</h2>
-<p>Performed live at the Queen Mary Interactive Digital Multimedia Techniques concert on 8 December 2026, using a corpus of recorded speech.</p>
+<p>Buoys was used in live performance at the Queen Mary Interactive Digital Multimedia Techniques concert on 8 December 2026 alongisde Georgie McVicar's "Fidgital". A subset of the Common Voice dataset was used as a source corpus.</p>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/nsR2wJqryjg" title="Buoys performance" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
 <h2>The concept</h2>
-<p>A corpus-based sound map takes a collection of recordings, cuts it into short slices and arranges them so that similar sounds sit close together. You play the collection by moving through the map, usually with a mouse or some other pointer. A pointer is precise and stateless: when your hand stops, the cursor stops.</p>
+<p>A corpus-based sound map takes a collection of recordings, cuts it into short slices ny onsets and arranges them by acoustic features so that similar sounds sit close together. The corpus becomes an instrument performed by moving through the map, usually with a mouse or some other pointer. A pointer is precise and stateless: when your hand stops, the cursor stops.</p>
 <figure>
   <img src="images/corpus-map.jpg" width="1200" height="752" alt="The corpus map on screen: hundreds of coloured dots, with green, blue and red rings marking where each buoy is sampling.">
-  <figcaption>The corpus map in performance. Each dot is a slice of recorded speech; the rings show the slices each buoy is sampling.</figcaption>
+  <figcaption>The corpus map in performance. Each dot represents a slice of recorded speech; the rings show the slices each buoy is sampling.</figcaption>
 </figure>
-<p>Buoys asks what changes when the cursor has momentum. Each sphere is a cursor that keeps moving after you let go. Effort starts the sound, because a still sphere is silent. Momentum carries it, as the sphere rolls on after release. And control is shared with the physical world, which decides how the sphere drifts, wobbles and collides with its neighbours.</p>
+<p>Buoys asks what changes in the interaction with corpus maps when the cursor has momentum. Each sphere keeps moving after you let go. Without the effort of the performer, the buoys sit silently, only sounding when pushed. Momentum then carries the performer's effort, as the sphere rolls on after release. Control is shared with the physical world, which decides how the sphere drifts, wobbles and collides with its neighbours.</p>
 
-<h2>Where it started: listening underwater</h2>
-<p>Buoys began as a set of floating buoys in a container of water, with the water itself as a co-performer. A ripple from one hand would reach every buoy, so the medium would couple all the voices together in a way no software mapping could.</p>
-<p>The first design tried to keep the whole system in the water. Instead of a camera, each buoy would carry a ceramic piezoelectric (PZT) tube transducer and send out short acoustic pings, each buoy taking its turn in its own time slot. Hydrophones fixed to the walls of the container would hear each ping arrive at slightly different times, and those differences would give the buoy’s position. The appeal was flexibility: with no camera rig to set up and no need for a clear line of sight, the same buoys could in principle be dropped into containers of different sizes and shapes.</p>
-<p>In the end I moved positioning to an overhead camera tracking an LED in each buoy, which was far quicker to get working within the project. Then, for the performance, the water went too. Setting up a body of water on stage proved impractical, so the final instrument is played by rolling and spinning the spheres on the floor.</p>
+<h2>The first idea: listening underwater</h2>
+<p>Buoys began as a set of floating buoys in a container of water, where the water itself would act as a co-performer. A ripple from one hand would reach every buoy, so the medium would couple all the voices together in a way no software mapping could.</p>
+<p>The first design aimed to keep the whole system in the water. Instead of a camera, each buoy would carry a ceramic piezoelectric (PZT) tube transducer and send out short acoustic pings, each buoy taking its turn in its own time slot. Hydrophones fixed to the walls of the container would hear each ping arrive with varying delays, and the differences between recipients would be used to calculate the buoy’s position. The appeal was flexibility: with no camera rig to set up and no need for a clear line of sight, the same buoys could in principle be dropped into containers of different sizes and shapes.</p>
+<p>In the end, technical constraints moved the task of positioning to an overhead camera tracking an LED in each buoy, which was ultimately far quicker and simpler. Then, for the purposes of performance, the water went too. Setting up a body of water on stage proved impractical, so the final instrument is played by rolling and spinning the spheres on the floor.</p>
 
-<h2>What the floor gave back</h2>
-<p>Losing the water changed the instrument rather than breaking it. Each sphere is ballasted with a bolt and washers, so it always rocks back upright and falls silent. On a hard floor, a spun or rolled sphere precesses, wobbles and drifts, and the same gesture never plays back the same way twice. Spinning a sphere on the spot like a top was never part of the water design, but it became the richest control, widening the cloud of sounds a sphere draws from and spreading them across the stereo field.</p>
+<h2>New affordances</h2>
+<p>Losing the water transformed the instrument rather than breaking it. Each sphere is ballasted with a bolt and washers, so it always rocks back upright and falls silent. On a hard floor, a spun or rolled sphere precesses, wobbles and drifts, with the same gesture never producing back the same performance twice. Spinning a sphere on the spot was never part of the original design, but it became the a rich gestural control, widening the cloud of sounds a sphere draws from and spreading them across the stereo field.</p>
 <div class="pair">
   <figure>
     <img src="images/buoy-deck.webp" width="1112" height="959" alt="The buoy's internal deck with the XIAO ESP32-S3, the LSM6DS3 motion sensor, a glowing red LED on a central mast and the battery connector.">
@@ -79,13 +79,14 @@
 </div>
 
 <h2>Demonstration</h2>
-<p>A walkthrough of the instrument, its controls and how each movement is heard.</p>
+<p>Watch my video demonstration of the final instrument. I outline its controls and how each movement is heard.</p>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/qpea6aNJheo" title="Buoys demonstration" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
-<h2>Next: back to water, and more buoys</h2>
-<p>The central idea, a live medium sharing control of every voice, is still untested. The next version puts the buoys back on water in sealed, ballasted resin shells, so they float half-submerged and right themselves. On water, the motion sensors can measure new things alongside spin: how a buoy bobs, and how high the waves passing under it are.</p>
-<p>I would also like to play with more buoys. A larger group starts to behave more like a surface than a set of separate objects, with one disturbance spreading across many voices at once. That also brings the acoustic positioning back into view. The camera tells buoys apart by colour, which gets harder as the group grows, whereas time-slotted pings would only need one more slot per buoy and would work in any container.</p>
-<p>Finally, I want to hear how other performers approach it. So far the instrument has been shaped by one player, and the most interesting discoveries, like spinning, came from playing rather than planning.</p>
+<h2>Getting back in the water</h2>
+<p>The central idea, a live medium sharing control of every voice, remains untested. The next version will the buoys back on water in sealed, ballasted resin shells, so they float half-submerged and right themselves. On water, there will be new measures to utilise as parameters: how a buoy bobs, how high the waves passing under it are and options to explore submersion.</p>
+<p>I see potential for the Buoys to develop into a large interactive installation. A larger group starts to behave more like a swarm than a set of separate objects. Each buoy only responds to the water around it, yet one disturbance spreads across many voices at once, and the patterns that emerge belong to the group rather than to any single buoy or player. This also brings the idea of acoustic positioning back into view. The camera tells buoys apart by colour, which becomes a harder task as the group grows, whereas time-slotted pings would only need one more slot per buoy and would work in any container.</p>
+<p>Scaling up would also require an overhaul of the communication protocol. Currently each buoy has its ID written into its firmware. Instead, every buoy could run identical firmware and be assigned an identity when it switches on, much as DHCP hands out IP addresses on a network. A new buoy would announce itself to the base station, which would give it the next free ID, along with its ping time slot and LED colour. If a buoy went quiet, its lease would expire and the slot would be freed for the next one. Buoys could then be added to or taken out of the water mid-performance, with no reflashing and no fixed limit on how many take part.</p>
+<p>Finally, I want to hear how other performers approach the Buoys. This instrument has been shaped solely by my own ideas for gestural control, and the most interesting discoveries emerged from playing rather than planning.</p>
 
 <footer>Skye Platts, MSc Sound and Music Computing, Queen Mary University of London, 2026.</footer>
 
